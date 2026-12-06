@@ -6,7 +6,10 @@ import org.springCore.Notification.NotificationService;
 public class OrderService {
     NotificationService notification;
      public OrderService(NotificationService notificationService){
-         this.notification=notificationService;
+         this.notification=notificationService; // constructor dependency injection
+
+    }
+    public OrderService(){
 
     }
 
@@ -15,6 +18,7 @@ public class OrderService {
         notification.sendNotification();;
     }
 
-
-
+    public void setNotification(NotificationService notification) {
+        this.notification = notification; // dependency injection though setter and getter
+    }
 }

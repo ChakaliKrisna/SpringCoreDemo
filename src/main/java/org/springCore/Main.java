@@ -1,5 +1,7 @@
 package org.springCore;
 
+import org.springCore.Notification.EmailService;
+import org.springCore.Notification.FakeDummyEmailService;
 import org.springCore.Notification.NotificationService;
 import org.springCore.Notification.SmsService;
 
@@ -14,10 +16,15 @@ public class Main {
 
 
 
-        OrderService orderService=new OrderService(new SmsService()g);
+        OrderService orderService=new OrderService();
+        NotificationService EmailService =new EmailService();
+        orderService.setNotification(new SmsService());
         orderService.placeOrder();
 //        orderService.
+//        NotificationService smsService=new SmsService();
+//        System.out.println(smsService.a);
 
 
+// Inversion of control
     }
 }
